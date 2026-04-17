@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Base64 → QR Generator</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body style="font-family: Arial; text-align: center; margin-top: 50px;">
+
+    <h2>Paste Base64 → Get QR</h2>
+
+    <textarea id="input" rows="5" cols="60" placeholder="Paste Base64 here"></textarea><br><br>
+
+    <button onclick="generateQR()">Generate QR</button>
+
+    <h3>QR Output:</h3>
+    <canvas id="qr"></canvas>
+
+    <script>
+        function generateQR() {
+            let base64 = document.getElementById("input").value.trim();
+
+            try {
+                let decoded = atob(base64); // decode Base64
+
+                QRCode.toCanvas(document.getElementById("qr"), decoded, function (error) {
+                    if (error) console.error(error);
+                });
+
+            } catch (e) {
+                alert("Invalid Base64 input");
+            }
+        }
+    </script>
+
+</body>
+</html>
